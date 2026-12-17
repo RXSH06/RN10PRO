@@ -1,0 +1,5 @@
+# Restored from the HOS4.0.0.9 base ROM (dropped by the donor port)
+ro.com.google.clientidbase=android-xiaomi
+ro.com.google.clientidbase.ms=android-xiaomi
+ro.opa.eligible_device=true
+ro.miui.has_gmscore=1

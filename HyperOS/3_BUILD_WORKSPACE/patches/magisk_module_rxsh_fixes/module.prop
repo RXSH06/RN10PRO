@@ -1,0 +1,6 @@
+id=rxsh_fixes
+name=RXSH OS 4.0 Fixes & Tuning (sweet)
+version=v1.10-20261128
+versionCode=11
+author=RXSH (Rishi)
+description=Systemless fixes for RXSH OS 4.0 (sweet): phone service fixed (continuity_sdk_app library), Google in Xiaomi search engines, Ok Google Voice Match library, English translations for Chinese-only text (37 apps incl. Camera + installer warning), global Google services (cn.google.services China mode removed, base-ROM Google props restored), Qualcomm location app disabled like base ROM, Google Assistant, Maps location, tuned animations, RAM debloat, ZRAM.

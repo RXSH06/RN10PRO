@@ -1,0 +1,4 @@
+service miuibooster /system_ext/xbin/miuibooster
+  class main
+  user root
+  oneshot

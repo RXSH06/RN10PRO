@@ -1,0 +1,33 @@
+assert(getprop("ro.product.device") == "sweet" || getprop("ro.build.product") == "sweet" ||
+       getprop("ro.product.device") == "sweetin" || getprop("ro.build.product") == "sweetin" ||
+       abort("E3004: This package is for sweet / sweetin (Redmi Note 10 Pro / Pro Max) only."););
+
+ui_print("============================================");
+ui_print("  RXSH OS 4.0 - HyperOS 4.0 Special Edition ");
+ui_print("  By RXSH | Redmi Note 10 Pro / Pro Max     ");
+ui_print("  Build: __BUILD_TAG__                       ");
+ui_print("============================================");
+
+show_progress(0.050000, 2);
+ui_print("Flashing dtbo partition...");
+package_extract_file("images/dtbo.img", "/dev/block/bootdevice/by-name/dtbo");
+
+show_progress(0.100000, 5);
+ui_print("Flashing boot partition (Kernel 4.14 + AVB-patched ramdisk)...");
+package_extract_file("images/boot.img", "/dev/block/bootdevice/by-name/boot");
+
+show_progress(0.050000, 2);
+ui_print("Flashing cust partition...");
+package_unsparse_file("images/cust.img", "/dev/block/bootdevice/by-name/cust");
+
+show_progress(0.050000, 1);
+ui_print("Disabling AVB verification (vbmeta)...");
+package_extract_file("images/vbmeta_disabled.img", "/dev/block/bootdevice/by-name/vbmeta");
+
+show_progress(0.750000, 120);
+ui_print("Flashing super partition (RXSH OS Dynamic Partitions)...");
+package_unsparse_file("images/super.img", "/dev/block/bootdevice/by-name/super");
+
+set_progress(1.000000);
+run_program("/sbin/sh", "-c", "rm -f /data/cache/command");
+ui_print("Flashing successful! Format data if coming from another ROM.");

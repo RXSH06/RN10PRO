@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RXSH: TeleService, BluetoothExtension and MiuiAudioMonitor require the
+     "continuity_sdk_app" shared library, which neither the donor nor the base
+     ROM declares. A missing required library makes PackageManager drop ALL of
+     an app's shared libraries, so TeleService lost extphonelib and the phone
+     service crashed (NoClassDefFoundError ExtTelephonyManager).
+     The jar holds the com.xiaomi.continuity client SDK taken from MIShare. -->
+<permissions>
+    <library name="continuity_sdk_app"
+             file="/system_ext/framework/continuity_sdk_app.jar"/>
+</permissions>

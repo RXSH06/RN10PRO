@@ -1,0 +1,225 @@
+--- a/n9/f.smali
++++ b/n9/f.smali
+@@ -842,8 +842,6 @@
+ 
+ .field public h7:[Ljava/lang/Integer;
+ 
+-.field public final i:[I
+-
+ .field public i0:Ljava/util/ArrayList;
+ 
+ .field public i1:Ljava/lang/Boolean;
+@@ -1289,10 +1287,6 @@
+ 
+     iput-boolean v0, p0, Ln9/f;->a:Z
+ 
+-    new-array v1, v0, [I
+-
+-    iput-object v1, p0, Ln9/f;->i:[I
+-
+     new-instance v1, Ljava/util/concurrent/ConcurrentHashMap;
+ 
+     invoke-direct {v1}, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
+@@ -2234,20 +2228,6 @@
+     goto :goto_3a4
+ 
+     :cond_3ba
+-    sget-object p2, Leq/b;->n:Landroid/hardware/camera2/CameraCharacteristics$Key;
+-
+-    invoke-virtual {p1, p2}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
+-
+-    move-result-object p1
+-
+-    check-cast p1, [I
+-
+-    iput-object p1, p0, Ln9/f;->i:[I
+-
+-    if-eqz p1, :cond_3c9
+-
+-    invoke-static {p1}, Ljava/util/Arrays;->sort([I)V
+-
+     :cond_3c9
+     iget-object p1, p0, Ln9/f;->f:Ljava/util/HashMap;
+ 
+@@ -6458,6 +6438,7 @@
+ 
+     if-nez v3, :cond_9b
+ 
++    :standard_stream_map
+     iget-object v2, v0, Ln9/f;->c:Landroid/util/SparseArray;
+ 
+     invoke-virtual {v0}, Ln9/f;->U()Landroid/hardware/camera2/params/StreamConfigurationMap;
+@@ -6469,6 +6450,10 @@
+     goto/16 :goto_11e
+ 
+     :cond_9b
++    sget-object v3, Leq/b;->a:Landroid/hardware/camera2/CameraCharacteristics$Key;
++
++    if-eqz v3, :standard_stream_map
++
+     const/4 v3, 0x0
+ 
+     new-array v3, v3, [Landroid/hardware/camera2/params/StreamConfiguration;
+@@ -13619,144 +13604,46 @@
+     return p0
+ 
+     :cond_13
+-    iget-object v1, p0, Ln9/f;->f:Ljava/util/HashMap;
+-
+-    const-string v2, "CameraCapabilities"
+-
+     const/4 v3, 0x0
+ 
+-    const-string v4, "isSessionKeyDefined, key \'"
+-
+-    if-nez v1, :cond_28
++    iget-object v1, p0, Ln9/f;->d:Landroid/hardware/camera2/CameraCharacteristics;
+ 
+-    const-string p0, "\' mCaptureRequestVendorKeysMap is null"
+-
+-    invoke-static {v4, p1, p0}, LO0/o;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    new-array p1, v3, [Ljava/lang/Object;
+-
+-    invoke-static {v2, p0, p1}, Lcom/android/camera/log/Log;->w(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)V
+-
+-    return v3
+-
+-    :cond_28
+-    invoke-virtual {v1, p1}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
++    invoke-virtual {v1}, Landroid/hardware/camera2/CameraCharacteristics;->getAvailableSessionKeys()Ljava/util/List;
+ 
+     move-result-object v1
+ 
+-    check-cast v1, Landroid/hardware/camera2/CaptureRequest$Key;
+-
+-    if-nez v1, :cond_45
+-
+-    new-instance p0, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {p0, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-
+-    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v1, "\' not found in capture request keys"
+-
+-    invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    invoke-static {v2, p0}, Lcom/android/camera/log/Log;->v(Ljava/lang/String;Ljava/lang/String;)V
++    if-eqz v1, :store_result
+ 
+-    goto :goto_8f
+-
+-    :cond_45
+-    iget-object p0, p0, Ln9/f;->i:[I
+-
+-    if-eqz p0, :cond_88
+-
+-    array-length v5, p0
+-
+-    if-nez v5, :cond_4d
+-
+-    goto :goto_88
+-
+-    :cond_4d
+-    :try_start_4d
+-    invoke-static {v1}, Leq/b;->d(Landroid/hardware/camera2/CaptureRequest$Key;)I
+-
+-    move-result v1
+-
+-    invoke-static {p0, v1}, Ljava/util/Arrays;->binarySearch([II)I
+-
+-    move-result p0
+-
+-    if-ltz p0, :cond_59
+-
+-    const/4 p0, 0x1
+-
+-    goto :goto_5a
+-
+-    :cond_59
+-    move p0, v3
+-
+-    :goto_5a
+-    new-instance v1, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v1, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-
+-    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v4, "\' lookup from CameraCharacteristics: "
+-
+-    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    if-eqz p0, :cond_6c
+-
+-    const-string v4, "exists"
+-
+-    goto :goto_6e
+-
+-    :cond_6c
+-    const-string v4, "not found"
+-
+-    :goto_6e
+-    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++    invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+ 
+     move-result-object v1
+ 
+-    invoke-static {v2, v1}, Lcom/android/camera/log/Log;->v(Ljava/lang/String;Ljava/lang/String;)V
+-    :try_end_78
+-    .catch Ljava/lang/IllegalArgumentException; {:try_start_4d .. :try_end_78} :catch_7a
+-
+-    move v3, p0
++    :scan_keys
++    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+ 
+-    goto :goto_8f
++    move-result v2
+ 
+-    :catch_7a
+-    const-string p0, "isSessionKeyDefined, Could not find tag for key \'"
++    if-eqz v2, :store_result
+ 
+-    const-string v1, "\'"
++    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+ 
+-    invoke-static {p0, p1, v1}, LO0/o;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++    move-result-object v2
+ 
+-    move-result-object p0
++    check-cast v2, Landroid/hardware/camera2/CaptureRequest$Key;
+ 
+-    new-array v1, v3, [Ljava/lang/Object;
++    invoke-virtual {v2}, Landroid/hardware/camera2/CaptureRequest$Key;->getName()Ljava/lang/String;
+ 
+-    invoke-static {v2, p0, v1}, Lcom/android/camera/log/Log;->w(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)V
++    move-result-object v2
+ 
+-    goto :goto_8f
++    invoke-virtual {p1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+-    :cond_88
+-    :goto_88
+-    const-string p0, "isSessionKeyDefined, Session key tags array is null or empty"
++    move-result v2
+ 
+-    new-array v1, v3, [Ljava/lang/Object;
++    if-eqz v2, :scan_keys
+ 
+-    invoke-static {v2, p0, v1}, Lcom/android/camera/log/Log;->w(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)V
++    const/4 v3, 0x1
+ 
+-    :goto_8f
++    :store_result
+     invoke-static {v3}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+ 
+     move-result-object p0

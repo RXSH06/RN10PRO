@@ -1,0 +1,11 @@
+--- a/Pf/e.smali
++++ b/Pf/e.smali
+@@ -519,6 +519,8 @@
+ 
+     invoke-virtual {v1, v0, v2}, Ljava/lang/reflect/Field;->set(Ljava/lang/Object;Ljava/lang/Object;)V
+     :try_end_54
++    .catch Ljava/lang/NoSuchMethodException; {:try_start_4 .. :try_end_54} :cond_55
++    .catch Ljava/lang/NoSuchFieldException; {:try_start_4 .. :try_end_54} :cond_55
+     .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_54} :catch_56
+ 
+     goto :goto_2a

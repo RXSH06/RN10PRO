@@ -1,0 +1,8 @@
+<permissions>
+	<privapp-permissions package="com.google.android.apps.bard">
+		<permission name="android.permission.WAKE_LOCK"/>
+		<permission name="android.permission.GET_PACKAGE_SIZE"/>
+		<permission name="android.permission.ACCESS_NETWORK_STATE"/>
+		<permission name="com.google.android.apps.bard.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
+	</privapp-permissions>
+</permissions>
